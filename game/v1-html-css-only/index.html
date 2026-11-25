@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Battle!</title>
+
+    <!-- Normalize CSS for Browser Consistency -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+        integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- pixel fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <!-- My Styles -->
+    <link href="styles.css" rel="stylesheet">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!--SCREEN 1: start -->
+    <section id="startScreen" class="screen off">
+        <h1>Pet Battle!</h1>
+        <p class="tagline">a pet showdown</p>
+
+        <div class="faceoff">
+            <img src="images/carl.png" alt="Carl, grey and white cat" width="110" height="250">
+            <p class="vs">VS</p>
+            <img src="images/somi.png" alt="Somi, black and white cat" width="110" height="250">
+        </div>
+        <div class="startBottom">
+            <div class="howTo">
+                <p class="howToTitle">How to Play</p>
+                <p>Take turns pressing Attack. Every hit does random damage, but your rival might dodge or block. First
+                    pet
+                    to 0 HP loses!</p>
+            </div>
+            <button id="play">▶ Play</button>
+        </div>
+
+    </section>
+
+    <!-- SCREEN 2: pick your pets-->
+    <section id="selectScreen" class="screen">
+        <h1>Choose your pet</h1>
+
+        <div class="pickers">
+
+            <!-- Player 1 -->
+            <div class="picker p1">
+                <p class="pickerTitle">Player 1</p>
+                <div class="pickerBody">
+                    <div class="pickerLeft">
+                        <label class="nameField">Name
+                            <input type="text" id="name1" placeholder="your name" maxlength="8">
+                        </label>
+                        <div class="petGrid">
+                            <button class="petTile picked" data-pet="carl">
+                                <img src="images/carl.png" alt="" width="40" height="90">
+                                <span>Carl</span>
+                            </button>
+                            <button class="petTile" data-pet="somi">
+                                <img src="images/somi.png" alt="" width="40" height="90">
+                                <span>Somi</span>
+                            </button>
+                            <!-- placeholder -->
+                            <button class="petTile" data-pet="dog">
+                                <img src="https://place.dog/180/180" alt="" width="90" height="90">
+                                <span>Dog</span>
+                            </button>
+                            <!-- placeholder -->
+                            <button class="petTile" data-pet="bear">
+                                <img src="https://placebear.com/180/180" alt="" width="90" height="90">
+                                <span>Bear</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="preview">
+                        <img id="preview1" src="images/carl.png" alt="carl" width="110" height="250">
+                        <div class="platform">
+                        </div>
+                        <p class="previewName" id="previewName1">Carl</p>
+                    </div>
+                </div>
+
+                <div class="pickerFooter">
+                    <button class="ready" id="ready1">▶ Ready</button>
+                    <p class="status" id="status1">waiting...</p>
+                </div>
+            </div>
+
+            <!-- Player 2 -->
+            <div class="picker p2">
+                <p class="pickerTitle">Player 2</p>
+                <div class="pickerBody">
+                    <div class="pickerLeft">
+                        <label class="nameField">Name
+                            <input type="text" id="name2" placeholder="your name" maxlength="8">
+                        </label>
+                        <div class="petGrid">
+                            <button class="petTile" data-pet="carl">
+                                <img src="images/carl.png" alt="" width="40" height="90">
+                                <span>Carl</span>
+                            </button>
+                            <button class="petTile picked" data-pet="somi">
+                                <img src="images/somi.png" alt="" width="40" height="90">
+                                <span>Somi</span>
+                            </button>
+                            <!-- placeholder -->
+                            <button class="petTile" data-pet="dog">
+                                <img src="https://place.dog/180/180" alt="" width="90" height="90">
+                                <span>Dog</span>
+                            </button>
+                            <!-- placeholder -->
+                            <button class="petTile" data-pet="bear">
+                                <img src="https://placebear.com/180/180" alt="" width="90" height="90">
+                                <span>Bear</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="preview">
+                        <img id="preview2" src="images/somi.png" alt="Somi, black and white cat" width="110"
+                            height="250">
+                        <div class="platform"></div>
+                        <p class="previewName" id="previewName2">Somi</p>
+                    </div>
+                </div>
+                <div class="pickerFooter">
+                    <button class="ready" id="ready2">▶ Ready</button>
+                    <p class="status" id="status2">waiting...</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SCREEN 3: battle-->
+    <main id="battleScreen" class="screen off">
+        <header>
+            <h1>Pet Battle!</h1>
+        </header>
+
+        <section id="game">
+
+            <div class="pet p1">
+                <div class="hpCard">
+                    <h2>Carl <span class="species">CAT</span></h2>
+                    <div class="health">
+                        <p class="hpLabel">HP</p>
+                        <div id="healthbar0">
+                            <div></div>
+                        </div>
+                        <p id="pethealth0">100%</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <img src="images/carl.png" alt="Carl, grey and white cat" width="110" height="250" id="carl">
+                    <div class="platform"></div>
+                </div>
+            </div>
+
+            <p class="vs">VS</p>
+
+            <div class="pet p2">
+                <div class="hpCard">
+                    <h2>Somi <span class="species">CAT</span></h2>
+                    <div class="health">
+                        <p class="hpLabel">HP</p>
+                        <div id="healthbar1">
+                            <div></div>
+                        </div>
+                        <p id="pethealth1">100%</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <img src="images/somi.png" alt="Somi, black and white cat" width="110" height="250" id="somi">
+                    <div class="platform"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="action">
+            <div id="messages">
+                <p>Press start to randomly pick who attacks first!</p>
+                <button id="start">▶ Start</button>
+            </div>
+
+            <div class="menu">
+                <p class="menuLabel">Command</p>
+                <button id="attack" class="hidden">▶ Attack!</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>design by Lia · DES 157A</p>
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
