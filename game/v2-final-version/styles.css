@@ -1,0 +1,650 @@
+/* PALETTE
+   ink (dark navy) #2B2A3A
+   cream           #FFF6E3
+   paper (white)   #FDFBF4
+   pink (P1)       #EE7B95
+   teal (P2)       #4FA3A5
+   yellow          #F6C453
+   green (HP)      #6CC24A
+   sky             #CFEDEA
+   grass           #A7D98B
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 800px;
+    background: #2B2A3A;
+    font-family: 'VT323', monospace;
+    color: #2B2A3A;
+}
+
+.screen {
+    max-width: 1200px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 0 30px;
+    background: #CFEDEA url(images/background.png) center bottom / cover no-repeat;
+    overflow: hidden;
+}
+
+.off {
+    display: none !important;
+}
+
+#battleScreen {
+    display: grid;
+    grid-template-rows: 90px 1fr 226px 34px;
+
+}
+
+.stage img {
+    display: block;
+    height: 250px;
+    width: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 40px;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0 #EE7B95;
+}
+
+#play,
+#toBattle {
+    padding: 18px 36px;
+    font-size: 20px;
+}
+
+#startScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#startScreen h1 {
+    font-size: 64px;
+    text-shadow: 6px 6px 0 #EE7B95;
+    ;
+}
+
+.startBottom {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-top: 100px;
+}
+
+.tagline {
+    margin: 0;
+    font-size: 28px;
+}
+
+.faceoff {
+    display: flex;
+    align-items: flex-end;
+    gap: 120px;
+}
+
+.faceoff img {
+    height: 250px;
+    width: auto;
+}
+
+.howTo {
+    flex: 1;
+    max-width: 620px;
+    padding: 16px 24px;
+    background: #FDFBF4;
+    border: 4px solid #2B2A3A;
+    box-shadow: 6px 6px 0 #2B2A3A;
+}
+
+.howTo p {
+    margin: 0;
+    font-size: 24px;
+}
+
+.howTo .howToTitle {
+    margin-bottom: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: #EE7B95;
+    text-transform: uppercase;
+}
+
+#selectScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    background: #FFF6E3;
+}
+
+.pickers {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.picker {
+    background: #FDFBF4;
+    border: 4px solid #2B2A3A;
+    box-shadow: 6px 6px 0 #2B2A3A;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pickerBody {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 24px;
+}
+
+.preview {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preview img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+}
+
+.pickerTitle {
+    margin: 0 0 20px;
+    padding: 14px 24px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #FDFBF4;
+    background: #EE7B95;
+    border-bottom: 4px solid #2B2A3A;
+}
+
+.p2 .pickerTitle {
+    background: #4FA3A5;
+}
+
+.petGrid {
+    display: grid;
+    grid-template-columns: 84px 84px 84px;
+    gap: 12px;
+}
+
+.petTile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    background: #FFF6E3;
+    border: 3px solid #2B2A3A;
+    box-shadow: none;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+}
+
+.petTile:hover {
+    background: #F6C453;
+    color: #2B2A3A;
+}
+
+.petTile img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* the chosen pet */
+.p1 .picked {
+    background: #F9C9D3;
+    border: 5px solid #EE7B95;
+}
+
+.p2 .picked {
+    background: #BFE3DF;
+    border: 5px solid #4FA3A5;
+}
+
+.nameField {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.nameField input {
+    width: 180px;
+    padding: 4px 10px;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    background: #FFF6E3;
+    border: 3px solid #2B2A3A;
+}
+
+.nameField input:focus {
+    outline: none;
+    border-color: #EE7B95;
+}
+
+.previewName {
+    margin: 10px 0 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.pickerFooter {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: auto;
+    padding: 20px 24px 24px;
+}
+
+.status {
+    margin: 0;
+    font-size: 22px;
+}
+
+#game {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.pet {
+    width: 40%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.vs {
+    align-self: center;
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 48px;
+    color: #F6C453;
+    text-shadow: 4px 4px 0 #2B2A3A;
+}
+
+.platform {
+    width: 300px;
+    max-width: 100%;
+    height: 60px;
+    margin-top: -40px;
+    border: 4px solid #2B2A3A;
+    border-radius: 50%;
+    background: #F9C9D3;
+}
+
+.p2 .platform {
+    background: #BFE3DF;
+}
+
+.hpCard {
+    width: 100%;
+    padding: 16px 20px;
+    background: #fdfbf4;
+    border: 4px solid #2B2A3A;
+    box-shadow: 6px 6px 0 #2B2A3A;
+}
+
+h2 {
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+}
+
+.species {
+    padding: 4px 8px;
+    font-size: 10px;
+    color: #FDFBF4;
+    background: #EE7B95;
+}
+
+.p2 .species {
+    background: #4FA3A5;
+}
+
+.health {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.health p {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+}
+
+#healthbar0,
+#healthbar1 {
+    flex: 1;
+    height: 20px;
+    border: 3px solid #2B2A3A;
+    background: #FFF6E3;
+    position: relative;
+    overflow: hidden;
+}
+
+#healthbar0 div,
+#healthbar1 div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #6CC24A;
+    transition: width 0.8s steps(10);
+}
+
+#pethealth0,
+#pethealth1 {
+    width: 56px;
+    text-align: right;
+}
+
+#action {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    padding: 20px 0 16px;
+}
+
+#messages {
+    padding: 18px 26px;
+    background: #FDFBF4;
+    border: 4px solid #2B2A3A;
+    box-shadow: 6px 6px 0 #2B2A3A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#messages p {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+#messages strong {
+    color: #EE7B95;
+}
+
+.menu {
+    padding: 18px 24px;
+    background: #2B2A3A;
+    box-shadow: 6px 6px 0 #2B2A3A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.menuLabel {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #F6C453;
+    text-transform: uppercase;
+}
+
+button {
+    padding: 14px 22px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    color: #2B2A3A;
+    background: #F6C453;
+    border: 4px solid #2B2A3A;
+    box-shadow: 5px 5px 0 #2B2A3A;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #EE7B95;
+    color: #FDFBF4;
+}
+
+button:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}
+
+#attack {
+    width: 100%;
+    padding: 20px 10px;
+    font-size: 18px;
+    border-color: #FDFBF4;
+    box-shadow: 5px 5px 0 #FDFBF4;
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.showing {
+    visibility: visible;
+    opacity: 1;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* step make it more retro like jumps in chunks */
+.attack0 {
+    animation: veryweak 1s steps(4) 2;
+}
+
+.attack1 {
+    animation: weak 1s steps(4) 2;
+}
+
+.attack2 {
+    animation: medium 1s steps(4) 2;
+}
+
+.attack3 {
+    animation: strong 1s steps(4) 2;
+}
+
+.attack4 {
+    animation: massive 1s steps(6) 2;
+}
+
+.defend0 {
+    animation: shake 0.5s steps(4) 4;
+}
+
+.defend1 {
+    animation: spin 1s steps(8) 2;
+}
+
+.defend2 {
+    animation: gobackward 2s steps(10) 1;
+}
+
+@keyframes veryweak {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes weak {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes medium {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes strong {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.7);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes massive {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes gobackward {
+    0% {
+        transform: scale(1);
+    }
+
+    20% {
+        transform: scale(0.6) rotate(-15deg);
+    }
+
+    40% {
+        transform: scale(0.6) rotate(15deg);
+    }
+
+    60% {
+        transform: scale(0.6) rotate(0deg);
+    }
+
+    80% {
+        transform: scale(0.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0px);
+    }
+
+    20% {
+        transform: translateX(-10px);
+    }
+
+    40% {
+        transform: translateX(10px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+
+    100% {
+        transform: translateX(0px);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
